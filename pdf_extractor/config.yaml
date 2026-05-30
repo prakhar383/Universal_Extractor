@@ -1,0 +1,24 @@
+# PDF Extractor configuration
+# All thresholds can be tuned here without touching code.
+
+# Routing thresholds — control which extraction approach is used per page
+routing:
+  garbled_char_ratio: 0.05      # >5% replacement/non-printable chars → flag for LLM
+  min_text_chars: 50            # fewer chars than this on a large page → suspect scanned
+  ocr_dpi: 300                  # DPI for rendering pages before OCR (300 is the sweet spot)
+  ocr_min_confidence: 60        # Tesseract avg confidence below this → flag for LLM
+  language: eng                 # Tesseract language code(s): "eng", "eng+hin", etc.
+
+# LLM fallback — disabled by default; user wires a provider when ready
+llm:
+  enabled: false
+  provider: none                # "claude" | "gemini" | "openai" | "none"
+  api_key_env: ""               # name of env var holding the API key
+  max_pages_per_pdf: 50         # safety cap on LLM calls per PDF
+
+# Output format options
+output:
+  write_markdown: true
+  write_text: true
+  include_page_separators: true         # horizontal rules between pages
+  include_metadata_comments: true       # HTML comments per page (approach + confidence)
